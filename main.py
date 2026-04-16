@@ -1,16 +1,25 @@
-# This is a sample Python script.
+from fastapi import FastAPI
+from routers import notes
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+app = FastAPI(
+    title="Notes API",
+    description="A REST API to manage notes",
+    version="1.0.0"
+)
 
+app.include_router(notes.router)
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
-
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+@app.get("/")
+async def root():
+    return {
+        "Message": "Welcome to the Notes API",
+        "documentation": "/docs",
+        "endpoints": {
+            "POST /notes": "Create a note",
+            "GET /notes": "Get all notes",
+            "PUT /notes/{id}": "Update a note",
+            "DELETE /notes/{id}": "Delete a note"
+        }
+    }
 
 # See PyCharm help at https://www.jetbrains.com/help/pycharm/
